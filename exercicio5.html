@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <title>Exercício 5 - Eventos</title>
+</head>
+<body>
+  <button id="btnListar">Listar sensores</button>
+  <ul id="listaSensores"></ul>
+
+  <script>
+    const aparelho = {
+      modelo: 'Galaxy A55',
+      so: 'Android',
+      preco: 2299,
+      sensores: ['acelerômetro', 'giroscópio', 'NFC', 'impressão digital']
+    };
+
+    const botao = document.getElementById('btnListar');
+    const lista = document.getElementById('listaSensores');
+
+    botao.addEventListener('click', () => {
+      lista.innerHTML = '';
+      aparelho.sensores.forEach(sensor => {
+        const item = document.createElement('li');
+        item.textContent = sensor;
+        lista.appendChild(item);
+      });
+    });
+  </script>
+</body>
+</html>
